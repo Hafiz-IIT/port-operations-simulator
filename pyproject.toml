@@ -11,4 +11,4 @@ license={text="MIT"}
 authors=[{name="Syed Hafiz Ali"}]
 
 [tool.setuptools]
-py-modules=["port_operations_simulator"]
+py-modules=["port_operations_simulator", "priority_scheduler"]
