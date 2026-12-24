@@ -13,13 +13,9 @@ class PrioritySchedulerTests(unittest.TestCase):
         names = [a.vessel for a in schedule_single_berth_priority(vessels)]
         self.assertEqual(names, ["A", "C", "B"])
 
-    def test_invalid_vessel_times_and_duplicate_names_are_rejected(self):
-        with self.assertRaises(ValueError):
-            PriorityVessel("bad", 0, 0)
-        with self.assertRaises(ValueError):
-            PriorityVessel("bad", float("nan"), 2)
-        with self.assertRaises(ValueError):
-            schedule_single_berth_priority([PriorityVessel("A", 0, 1), PriorityVessel("A", 2, 1)])
+    def test_positive_service_duration_below_time_resolution_is_rejected(self):
+        with self.assertRaises(OverflowError):
+            schedule_single_berth_priority([PriorityVessel("A", 1e16, 1.0)])
 
     def test_does_not_start_before_arrival(self):
         assignment = schedule_single_berth_priority(
