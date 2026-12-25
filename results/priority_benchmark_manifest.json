@@ -1,0 +1,17 @@
+{
+  "experiment": "fcfs_vs_priority_100_instances_v1",
+  "status": "completed",
+  "workflow_run": "https://github.com/Hafiz-IIT/port-operations-simulator/actions/runs/51772940058",
+  "artifact_name": "port-fcfs-vs-priority",
+  "instances": 100,
+  "mean_total_wait_delta_priority_minus_fcfs_hours": -1.7253899999999998,
+  "priority_reduces_total_wait_instances": 56,
+  "priority_increases_total_wait_instances": 44,
+  "mean_max_wait_delta_priority_minus_fcfs_hours": 2.91476,
+  "priority_increases_max_wait_instances": 81,
+  "limitations": [
+    "synthetic single-berth workloads",
+    "no service-time uncertainty or berth compatibility",
+    "priority fairness and starvation not resolved"
+  ]
+}
