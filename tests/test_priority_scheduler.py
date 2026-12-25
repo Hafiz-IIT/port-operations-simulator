@@ -1,6 +1,7 @@
 import unittest
 
-from priority_scheduler import PriorityVessel, schedule_single_berth_priority
+from port_operations_simulator import BerthAssignment
+from priority_scheduler import PriorityVessel, schedule_single_berth_priority, schedule_metrics
 
 
 class PrioritySchedulerTests(unittest.TestCase):
@@ -22,6 +23,25 @@ class PrioritySchedulerTests(unittest.TestCase):
             [PriorityVessel("A", 10, 2, priority=1)]
         )[0]
         self.assertEqual(assignment.start_hour, 10)
+
+    def test_metrics_report_wait_makespan_and_utilization(self):
+        assignments = schedule_single_berth_priority([
+            PriorityVessel("A", 0, 2),
+            PriorityVessel("B", 1, 2),
+        ])
+        metrics = schedule_metrics(assignments, berth_count=1)
+        self.assertEqual(metrics["total_wait_hours"], 1)
+        self.assertEqual(metrics["makespan_hours"], 4)
+        self.assertEqual(metrics["service_hours"], 4)
+        self.assertEqual(metrics["berth_utilization"], 1)
+
+    def test_metrics_reject_overlapping_same_berth_assignments(self):
+        assignments = [
+            BerthAssignment("A", 0, 0, 3, 0),
+            BerthAssignment("B", 0, 2, 4, 0),
+        ]
+        with self.assertRaisesRegex(ValueError, "overlapping"):
+            schedule_metrics(assignments, berth_count=1)
 
 
 if __name__ == "__main__":
