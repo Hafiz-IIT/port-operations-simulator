@@ -26,7 +26,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: port-fcfs-vs-priority
-          path: results/fcfs_vs_priority_100_instances.json
+          path: results/fcfs_priority_aging_100_instances.json
           if-no-files-found: error
           retention-days: 90
       - name: Fail workflow when tests or benchmark fail
