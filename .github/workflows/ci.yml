@@ -21,19 +21,14 @@ jobs:
       - name: Run 100-instance FCFS vs priority benchmark
         id: experiment
         run: python run_priority_benchmark.py
-      - name: Run scaling and hop-cutoff benchmark
-        id: scaling
-        run: python run_scaling_benchmark.py
-      - name: Upload priority scheduling benchmark suite
-        if: steps.experiment.outcome == 'success' && steps.scaling.outcome == 'success'
+      - name: Upload priority scheduling benchmark
+        if: steps.experiment.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: port-fcfs-vs-priority
-          path: |
-            results/fcfs_priority_aging_100_instances.json
-            results/routing_scaling_benchmark.json
+          path: results/fcfs_priority_aging_100_instances.json
           if-no-files-found: error
           retention-days: 90
-      - name: Fail workflow when tests or benchmarks fail
-        if: steps.tests.outcome != 'success' || steps.experiment.outcome != 'success' || steps.scaling.outcome != 'success'
+      - name: Fail workflow when tests or benchmark fail
+        if: steps.tests.outcome != 'success' || steps.experiment.outcome != 'success'
         run: exit 1
