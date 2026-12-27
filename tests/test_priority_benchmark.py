@@ -10,6 +10,9 @@ class PriorityBenchmarkTests(unittest.TestCase):
         self.assertEqual(len(result["per_instance"]), 4)
         self.assertIn("mean_total_wait_delta_priority_minus_fcfs", result["summary"])
         self.assertIn("priority_increases_max_wait_instances", result["summary"])
+        self.assertIn("mean_p95_wait_delta_aging_minus_fcfs", result["summary"])
+        self.assertIn("wait_by_priority_class", result)
+        self.assertIn("aging_priority", result["per_instance"][0])
 
     def test_benchmark_is_deterministic(self):
         self.assertEqual(run_benchmark(seeds=range(3), vessel_count=4),
